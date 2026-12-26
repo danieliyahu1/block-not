@@ -1,6 +1,11 @@
 package com.akatsuki.block_not.manga;
 
+import java.time.DayOfWeek;
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import com.akatsuki.block_not.telegram.TelegramClient;
@@ -13,6 +18,8 @@ import org.springframework.stereotype.Component;
 public class OnePieceNotifier {
 
     private static final Logger log = LoggerFactory.getLogger(OnePieceNotifier.class);
+    private static final ZoneId ZONE = ZoneId.of("Asia/Jerusalem");
+    private static final Set<DayOfWeek> ALLOWED_DAYS = EnumSet.of(DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY);
 
     private final MangaTrackerClient mangaTrackerClient;
     private final OnePieceChapterParser chapterParser;
@@ -28,6 +35,9 @@ public class OnePieceNotifier {
 
     @Scheduled(fixedDelayString = "${blocknot.manga.poll-delay-ms:1800000}", initialDelayString = "5000")
     public void checkForNewChapter() {
+        if (!ALLOWED_DAYS.contains(ZonedDateTime.now(ZONE).getDayOfWeek())) {
+            return;
+        }
         try {
             String html = mangaTrackerClient.fetchPage();
             OnePieceChapterParser.ChapterInfo latest = chapterParser.parseLatestChapter(html);
