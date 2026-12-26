@@ -31,7 +31,7 @@ public class TrackerProperties {
 	/**
 	 * Polling interval in milliseconds.
 	 */
-	private long pollDelayMs = 10_000;
+	private long pollDelayMs = 86_400_000;
 
 	/**
 	 * Request timeout in milliseconds.

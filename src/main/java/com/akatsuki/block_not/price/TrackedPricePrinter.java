@@ -27,7 +27,7 @@ public class TrackedPricePrinter {
 		this.telegramClient = telegramClient;
 	}
 
-	@Scheduled(fixedDelayString = "${blocknot.tracker.poll-delay-ms:10000}", initialDelayString = "0")
+	@Scheduled(fixedDelayString = "${blocknot.tracker.poll-delay-ms:86400000}", initialDelayString = "0")
 	public void printPrices() {
 		try {
 			Map<String, BigDecimal> prices = coinGeckoClient.fetchTrackedPrices();
